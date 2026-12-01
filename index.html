@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Petualangan Dunia Bilangan Bulat - Matematika Kelas 7</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Navigasi Atas -->
+  <header class="topbar">
+    <div class="brand" onclick="bukaHalaman('beranda')">
+      <span class="brand-icon">🧭</span>
+      <div>
+        <h1>Dunia Bilangan Bulat</h1>
+        <small>Matematika SMP Kelas VII</small>
+      </div>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka Menu">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <button class="nav-btn active" data-target="beranda" onclick="bukaHalaman('beranda')">🏠 Beranda</button>
+      <button class="nav-btn" data-target="materi" onclick="bukaHalaman('materi')">📘 Materi</button>
+      <button class="nav-btn" data-target="simulasi" onclick="bukaHalaman('simulasi')">📏 Simulasi</button>
+      <button class="nav-btn" data-target="game" onclick="bukaHalaman('game')">🎮 Gim</button>
+      <button class="nav-btn" data-target="latihan" onclick="bukaHalaman('latihan')">✍️ Latihan</button>
+      <button class="nav-btn" data-target="evaluasi" onclick="bukaHalaman('evaluasi')">🏆 Evaluasi</button>
+      <button class="nav-btn" data-target="refleksi" onclick="bukaHalaman('refleksi')">💭 Refleksi</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- 1. HALAMAN BERANDA -->
+    <section id="beranda" class="page active">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="badge">Fase D • Matematika Kelas 7 SMP</span>
+          <h2>Petualangan Dunia Bilangan Bulat</h2>
+          <p class="hero-desc">
+            Ayo jelajahi misteri suhu kutub, lantai gedung bawah tanah, hingga kedalaman laut! Pelajari penjumlahan bilangan bulat positif dan negatif dengan cara yang seru dan visual.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary btn-lg" onclick="bukaHalaman('materi')">🚀 Mulai Belajar Sekarang</button>
+            <a href="https://docs.google.com" target="_blank" rel="noopener" id="linkGoogleDocBeranda" class="btn btn-outline">
+              📄 Rangkuman &amp; LKPD (Google Docs)
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-box">
+            <div class="float-num pos">+5</div>
+            <div class="float-num zero">0</div>
+            <div class="float-num neg">-8</div>
+            <div class="mascot">🤖</div>
+            <p><strong>Kapten Bilbul</strong> siap memandu petualanganmu!</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="objectives-grid">
+        <div class="card obj-card">
+          <div class="obj-icon">🎯</div>
+          <h3>Tujuan Pembelajaran</h3>
+          <ul>
+            <li>Memahami konsep bilangan bulat positif, nol, dan negatif dalam kehidupan sehari-hari.</li>
+            <li>Menjelaskan penjumlahan bilangan bulat menggunakan garis bilangan interaktif.</li>
+            <li>Menghitung penjumlahan dua bilangan bulat positif, negatif, maupun campuran.</li>
+            <li>Menyelesaikan masalah kontekstual tentang suhu, ketinggian, dan untung-rugi.</li>
+          </ul>
+        </div>
+        <div class="card map-card">
+          <div class="obj-icon">🗺️</div>
+          <h3>Peta Petualangan</h3>
+          <div class="step-list">
+            <div class="step-item" onclick="bukaHalaman('materi')"><span>1</span> Pahami Konsep &amp; Contoh</div>
+            <div class="step-item" onclick="bukaHalaman('simulasi')"><span>2</span> Uji Coba Garis Bilangan</div>
+            <div class="step-item" onclick="bukaHalaman('game')"><span>3</span> Misi Penjelajah Bilangan</div>
+            <div class="step-item" onclick="bukaHalaman('latihan')"><span>4</span> Latihan 10 Soal Berpembahasan</div>
+            <div class="step-item" onclick="bukaHalaman('evaluasi')"><span>5</span> Evaluasi Akhir &amp; Kirim Nilai</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. MENU MATERI -->
+    <section id="materi" class="page">
+      <div class="section-header">
+        <h2>📘 Materi: Penjumlahan Bilangan Bulat</h2>
+        <p>Pelajari konsep dasar sebelum masuk ke arena simulasi dan permainan.</p>
+      </div>
+
+      <div class="materi-tabs">
+        <button class="tab-btn active" onclick="bukaTabMateri('tab-konsep', this)">1. Mengenal Bilangan Bulat</button>
+        <button class="tab-btn" onclick="bukaTabMateri('tab-aturan', this)">2. Konsep Penjumlahan</button>
+        <button class="tab-btn" onclick="bukaTabMateri('tab-contoh', this)">3. Contoh Soal &amp; Pembahasan</button>
+      </div>
+
+      <!-- Tab 1: Konsep -->
+      <div id="tab-konsep" class="tab-content active">
+        <div class="card">
+          <h3>Apa itu Bilangan Bulat?</h3>
+          <p>
+            <strong>Bilangan bulat</strong> adalah kumpulan bilangan yang terdiri atas <strong>bilangan bulat negatif</strong>, <strong>nol (0)</strong>, dan <strong>bilangan bulat positif</strong> (bilangan asli). Bilangan bulat tidak memiliki pecahan atau desimal.
+          </p>
+          <div class="number-line-static">
+            <span class="nl-neg">... -4, -3, -2, -1</span>
+            <span class="nl-zero">0</span>
+            <span class="nl-pos">+1, +2, +3, +4 ...</span>
+          </div>
+          <div class="tri-grid">
+            <div class="info-box neg-box">
+              <h4>⬅️ Bilangan Bulat Negatif</h4>
+              <p>Nilainya kurang dari 0. Terletak di sebelah <strong>kiri nol</strong> pada garis bilangan. Contoh: <code>-1, -5, -12</code>.</p>
+              <small>Konteks: Suhu di bawah 0°C, kedalaman laut, rugi dagang, lantai basement (B1, B2).</small>
+            </div>
+            <div class="info-box zero-box">
+              <h4>⏺️ Bilangan Nol (0)</h4>
+              <p>Titik netral pemisah antara bilangan positif dan bilangan negatif.</p>
+              <small>Konteks: Permukaan air laut (0 mdpl), titik beku air murni (0°C), impas (tidak untung/rugi).</small>
+            </div>
+            <div class="info-box pos-box">
+              <h4>➡️ Bilangan Bulat Positif</h4>
+              <p>Nilainya lebih dari 0. Terletak di sebelah <strong>kanan nol</strong> pada garis bilangan. Contoh: <code>1, 4, 15</code>.</p>
+              <small>Konteks: Suhu di atas 0°C, ketinggian puncak gunung, keuntungan penjualan, lantai atas.</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Aturan Penjumlahan -->
+      <div id="tab-aturan" class="tab-content">
+        <div class="card">
+          <h3>Konsep Penjumlahan dengan Garis Bilangan</h3>
+          <div class="rules-grid">
+            <div class="rule-card">
+              <span class="rule-badge">Aturan 1</span>
+              <h4>Mulai dari Titik Nol (0)</h4>
+              <p>Posisi awal penjelajah selalu berdiri menghadap ke arah kanan di angka <strong>0</strong>.</p>
+            </div>
+            <div class="rule-card">
+              <span class="rule-badge pos">Aturan 2</span>
+              <h4>Bilangan Positif (+) ➡️ Bergerak ke Kanan</h4>
+              <p>Jika ditambah bilangan positif, langkahkan penjelajah ke arah <strong>kanan</strong> sejauh nilai bilangan tersebut.</p>
+            </div>
+            <div class="rule-card">
+              <span class="rule-badge neg">Aturan 3</span>
+              <h4>Bilangan Negatif (-) ⬅️ Bergerak ke Kiri</h4>
+              <p>Jika ditambah bilangan negatif, langkahkan penjelajah ke arah <strong>kiri</strong> sejauh nilai bilangan tersebut.</p>
+            </div>
+            <div class="rule-card">
+              <span class="rule-badge">Aturan 4</span>
+              <h4>Hasil Akhir = Posisi Terakhir</h4>
+              <p>Angka tempat penjelajah berhenti setelah melangkah dua kali merupakan hasil penjumlahannya.</p>
+            </div>
+          </div>
+
+          <div class="summary-box">
+            <h4>💡 Trik Cepat Tanpa Garis Bilangan:</h4>
+            <ul>
+              <li><strong>Tanda Sama (Positif + Positif, atau Negatif + Negatif):</strong> Jumlahkan angkanya, lalu gunakan tanda yang sama. Contoh: <code>(-4) + (-5) = -9</code>.</li>
+              <li><strong>Tanda Berbeda (Positif + Negatif):</strong> Cari selisih kedua angka (besar kurangi kecil), lalu ikuti tanda angka yang paling besar nilainya. Contoh: <code>(-8) + 5 = -3</code> (karena 8 lebih besar dari 5, tandanya negatif).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Contoh Soal -->
+      <div id="tab-contoh" class="tab-content">
+        <div class="examples-list">
+          <div class="card example-item">
+            <span class="tag-ctx">🌡️ Perubahan Suhu</span>
+            <h4>Contoh 1: Suhu Ruang Pendingin</h4>
+            <p>Suhu awal di dalam ruang pendingin daging adalah <strong>-6°C</strong>. Karena pintu terbuka, suhu naik sebesar <strong>9°C</strong>. Berapa suhu ruang pendingin sekarang?</p>
+            <div class="solution-box">
+              <strong>Pembahasan:</strong><br />
+              Kalimat matematika: <code>(-6) + 9</code><br />
+              Dari 0 bergerak ke kiri 6 langkah ke <code>-6</code>, lalu bergerak ke kanan 9 langkah.<br />
+              Posisi akhir berada di angka <strong>3</strong>. Jadi, suhunya sekarang adalah <strong>3°C</strong>.
+            </div>
+          </div>
+
+          <div class="card example-item">
+            <span class="tag-ctx">🏢 Lantai Gedung</span>
+            <h4>Contoh 2: Lift Gedung Bertingkat</h4>
+            <p>Rani berada di lantai <strong>4</strong> sebuah mal. Ia turun <strong>6</strong> lantai untuk mengambil barang di parkiran bawah tanah. Di lantai berapa Rani sekarang?</p>
+            <div class="solution-box">
+              <strong>Pembahasan:</strong><br />
+              Turun berarti bilangan negatif (-6). Kalimat matematika: <code>4 + (-6)</code><br />
+              Dari posisi <code>4</code>, bergerak ke kiri sebanyak 6 langkah melewati 0 hingga berhenti di <strong>-2</strong>.<br />
+              Artinya Rani berada di <strong>lantai 2 bawah tanah (B2)</strong>.
+            </div>
+          </div>
+
+          <div class="card example-item">
+            <span class="tag-ctx">🤿 Ketinggian &amp; Kedalaman</span>
+            <h4>Contoh 3: Penyelam Bawah Laut</h4>
+            <p>Seorang penyelam berada pada kedalaman <strong>12 meter</strong> di bawah permukaan laut (<code>-12</code>). Kemudian ia menyelam lagi sejauh <strong>5 meter</strong> lebih dalam. Berapa posisi penyelam sekarang?</p>
+            <div class="solution-box">
+              <strong>Pembahasan:</strong><br />
+              Kalimat matematika: <code>(-12) + (-5)</code><br />
+              Karena keduanya negatif, dari <code>-12</code> bergerak lagi ke kiri sejauh 5 langkah menuju <strong>-17</strong>.<br />
+              Jadi, penyelam berada pada kedalaman <strong>17 meter di bawah permukaan laut (-17 m)</strong>.
+            </div>
+          </div>
+
+          <div class="card example-item">
+            <span class="tag-ctx">💰 Untung dan Rugi</span>
+            <h4>Contoh 4: Kantin Kejujuran</h4>
+            <p>Pada hari Senin koperasi sekolah mengalami kerugian <strong>Rp15.000</strong> (<code>-15</code> ribu). Pada hari Selasa koperasi memperoleh keuntungan <strong>Rp20.000</strong> (<code>+20</code> ribu). Bagaimana kondisi keuangan koperasi selama dua hari?</p>
+            <div class="solution-box">
+              <strong>Pembahasan:</strong><br />
+              Kalimat matematika: <code>(-15) + 20 = 5</code>.<br />
+              Koperasi mengalami <strong>keuntungan sebesar Rp5.000</strong>.
+            </div>
+          </div>
+        </div>
+        <div class="center-action">
+          <button class="btn btn-primary" onclick="bukaHalaman('simulasi')">Lanjut ke Simulasi Garis Bilangan ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SIMULASI INTERAKTIF -->
+    <section id="simulasi" class="page">
+      <div class="section-header">
+        <h2>📏 Simulasi Garis Bilangan (-20 s.d. 20)</h2>
+        <p>Pilih dua bilangan bulat untuk melihat animasi pergerakan Kapten Bilbul di atas garis bilangan!</p>
+      </div>
+
+      <div class="card sim-control-card">
+        <div class="sim-inputs">
+          <div class="input-group">
+            <label for="bilanganA">Bilangan Pertama (a)</label>
+            <div class="stepper">
+              <button type="button" onclick="ubahNilaiSim('bilanganA', -1)">−</button>
+              <input type="number" id="bilanganA" min="-10" max="10" value="-4" />
+              <button type="button" onclick="ubahNilaiSim('bilanganA', 1)">+</button>
+            </div>
+            <small>Rentang: -10 sampai 10</small>
+          </div>
+
+          <div class="op-symbol">+</div>
+
+          <div class="input-group">
+            <label for="bilanganB">Bilangan Kedua (b)</label>
+            <div class="stepper">
+              <button type="button" onclick="ubahNilaiSim('bilanganB', -1)">−</button>
+              <input type="number" id="bilanganB" min="-10" max="10" value="7" />
+              <button type="button" onclick="ubahNilaiSim('bilanganB', 1)">+</button>
+            </div>
+            <small>Rentang: -10 sampai 10</small>
+          </div>
+
+          <div class="sim-buttons">
+            <button class="btn btn-primary" id="btnJalankanSim" onclick="jalankanSimulasi()">▶️ Jalankan Animasi</button>
+            <button class="btn btn-outline" onclick="resetSimulasi()">🔄 Reset</button>
+          </div>
+        </div>
+
+        <!-- Area Visual Garis Bilangan -->
+        <div class="number-line-wrapper" id="nlWrapper">
+          <div class="nl-stage" id="nlStage">
+            <!-- Panah lintasan SVG -->
+            <svg id="nlSvg" class="nl-svg" viewBox="0 0 1200 130" preserveAspectRatio="none"></svg>
+            <!-- Karakter Penjelajah -->
+            <div id="walker" class="walker" title="Kapten Bilbul">
+              <span class="walker-badge" id="walkerPos">0</span>
+              <span class="walker-avatar">🤖</span>
+            </div>
+            <!-- Garis dan Titik Angka -20 s.d 20 dirender via JS -->
+            <div id="nlTicks" class="nl-ticks"></div>
+          </div>
+        </div>
+        <p class="scroll-hint">💡 Geser garis bilangan ke kiri/kanan jika menggunakan layar HP kecil.</p>
+
+        <!-- Panel Penjelasan Simulasi -->
+        <div class="sim-result-box" id="simResultBox">
+          <h3>Hasil &amp; Penjelasan Langkah:</h3>
+          <p id="simEquation" class="sim-eq">(-4) + 7 = ?</p>
+          <ol id="simSteps" class="sim-steps">
+            <li>Tekan tombol <strong>Jalankan Animasi</strong> untuk memulai pergerakan dari titik 0.</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. PERMAINAN EDUKATIF -->
+    <section id="game" class="page">
+      <div class="section-header">
+        <h2>🎮 Misi Penjelajah Bilangan</h2>
+        <p>Bantu Kapten Bilbul menyelesaikan misi penjumlahan di berbagai zona petualangan!</p>
+      </div>
+
+      <div class="card game-card">
+        <div class="game-hud">
+          <div class="hud-item">
+            <span>Level</span>
+            <strong id="gameLevel">1 / 3</strong>
+          </div>
+          <div class="hud-item">
+            <span>Zona</span>
+            <strong id="gameZone">❄️ Kutub Es</strong>
+          </div>
+          <div class="hud-item">
+            <span>Skor</span>
+            <strong id="gameScore">0</strong>
+          </div>
+          <div class="hud-item">
+            <span>Nyawa</span>
+            <strong id="gameLives">❤️❤️❤️</strong>
+          </div>
+        </div>
+
+        <div id="gameArena" class="game-arena">
+          <div class="game-story" id="gameStory">
+            Suhu awal di basecamp Kutub Es adalah <strong>-5°C</strong>. Matahari siang menaikkan suhu sebesar <strong>8°C</strong>. Berapa suhu sekarang?
+          </div>
+          <div class="game-equation" id="gameEquation">(-5) + 8 = ?</div>
+
+          <div class="game-answer-area">
+            <input type="number" id="gameInput" placeholder="Ketik jawaban..." />
+            <button class="btn btn-primary" id="btnCekGame" onclick="cekJawabanGame()">🚀 Kirim Jawaban</button>
+          </div>
+
+          <div id="gameFeedback" class="game-feedback hidden"></div>
+
+          <div class="game-controls">
+            <button class="btn btn-warning hidden" id="btnRetryGame" onclick="cobaLagiGame()">🔁 Coba Kembali</button>
+            <button class="btn btn-success hidden" id="btnNextGame" onclick="soalBerikutnyaGame()">Soal Berikutnya ➡️</button>
+            <button class="btn btn-outline hidden" id="btnRestartGame" onclick="mulaiUlangGame()">🔄 Main Lagi dari Awal</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. LATIHAN SOAL -->
+    <section id="latihan" class="page">
+      <div class="section-header">
+        <h2>✍️ Latihan Mandiri (10 Soal)</h2>
+        <p>Kerjakan soal bertahap dari mudah, sedang, hingga menantang. Pembahasan langsung muncul setelah menjawab!</p>
+      </div>
+
+      <div class="card quiz-card">
+        <div class="quiz-top">
+          <span id="latihanProgress" class="badge">Soal 1 dari 10</span>
+          <span id="latihanDiff" class="diff-badge easy">Level: Mudah</span>
+        </div>
+
+        <h3 id="latihanQuestion" class="question-text">Memuat soal...</h3>
+        <div id="latihanOptions" class="options-grid"></div>
+
+        <div id="latihanFeedback" class="feedback-panel hidden"></div>
+
+        <div class="quiz-footer">
+          <button class="btn btn-outline" id="btnPrevLatihan" onclick="navigasiLatihan(-1)">⬅️ Sebelumnya</button>
+          <button class="btn btn-primary" id="btnNextLatihan" onclick="navigasiLatihan(1)">Berikutnya ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. EVALUASI AKHIR -->
+    <section id="evaluasi" class="page">
+      <div class="section-header">
+        <h2>🏆 Evaluasi Akhir Pembelajaran</h2>
+        <p>Uji pemahamanmu pada 10 soal evaluasi dan kirimkan hasil belajarmu ke guru!</p>
+      </div>
+
+      <!-- Form Identitas Peserta Didik -->
+      <div id="evalIntro" class="card eval-intro">
+        <h3>Identitas Peserta Didik</h3>
+        <p>Isi nama lengkap dan kelasmu sebelum memulai tes evaluasi akhir.</p>
+        <div class="form-row">
+          <div class="input-group">
+            <label for="siswaNama">Nama Lengkap</label>
+            <input type="text" id="siswaNama" placeholder="Contoh: Budi Santoso" />
+          </div>
+          <div class="input-group">
+            <label for="siswaKelas">Kelas</label>
+            <select id="siswaKelas">
+              <option value="">-- Pilih Kelas --</option>
+              <option value="7A">Kelas 7A</option>
+              <option value="7B">Kelas 7B</option>
+              <option value="7C">Kelas 7C</option>
+              <option value="7D">Kelas 7D</option>
+              <option value="7E">Kelas 7E</option>
+              <option value="7F">Kelas 7F</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-lg" onclick="mulaiEvaluasi()">📝 Mulai Tes Evaluasi (10 Soal)</button>
+      </div>
+
+      <!-- Area Soal Evaluasi -->
+      <div id="evalQuiz" class="card hidden">
+        <div class="quiz-top">
+          <span id="evalStudentTag" class="badge">Peserta: -</span>
+          <span id="evalCounter" class="badge">Soal 1 / 10</span>
+        </div>
+        <h3 id="evalQuestion" class="question-text"></h3>
+        <div id="evalOptions" class="options-grid"></div>
+        <div class="quiz-footer">
+          <button class="btn btn-outline" id="btnPrevEval" onclick="navigasiEval(-1)">⬅️ Sebelumnya</button>
+          <button class="btn btn-primary" id="btnNextEval" onclick="navigasiEval(1)">Berikutnya ➡️</button>
+          <button class="btn btn-success hidden" id="btnSubmitEval" onclick="selesaiEvaluasi()">✅ Selesai &amp; Lihat Nilai</button>
+        </div>
+      </div>
+
+      <!-- Hasil Evaluasi & Kirim Google Sheets -->
+      <div id="evalResult" class="card hidden">
+        <div class="result-header">
+          <h3>🎉 Hasil Evaluasi Akhir</h3>
+          <p id="resStudentInfo">Nama: - | Kelas: -</p>
+        </div>
+
+        <div class="score-summary">
+          <div class="score-circle">
+            <span id="resScore">0</span>
+            <small>Nilai Akhir</small>
+          </div>
+          <div class="score-stats">
+            <div class="stat-box correct">✅ Benar: <strong id="resCorrect">0</strong></div>
+            <div class="stat-box wrong">❌ Salah: <strong id="resWrong">0</strong></div>
+            <div class="stat-box total">📋 Total Soal: <strong>10</strong></div>
+          </div>
+        </div>
+
+        <div id="resMotivation" class="motivation-box"></div>
+
+        <div class="google-integration-box">
+          <h4>📊 Kirim Nilai ke Google Spreadsheet Guru</h4>
+          <p>Klik tombol di bawah untuk menyimpan hasil evaluasimu secara otomatis ke rekap nilai guru.</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="btnKirimSheets" onclick="kirimKeGoogleSheets()">📤 Kirim Nilai ke Spreadsheet</button>
+            <a href="https://docs.google.com" target="_blank" rel="noopener" id="linkGoogleDocEval" class="btn btn-outline">
+              📄 Buka LKPD &amp; Rangkuman (Google Docs)
+            </a>
+            <button class="btn btn-outline" onclick="ulangEvaluasi()">🔄 Ulangi Evaluasi</button>
+          </div>
+          <p id="sheetsStatus" class="status-msg"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. REFLEKSI PEMBELAJARAN -->
+    <section id="refleksi" class="page">
+      <div class="section-header">
+        <h2>💭 Refleksi Pembelajaran</h2>
+        <p>Luangkan waktu sejenak untuk merenungkan pengalaman belajarmu hari ini.</p>
+      </div>
+
+      <div class="card reflection-card">
+        <div class="input-group">
+          <label for="refPaham">1. Apa yang sudah saya pahami dari materi penjumlahan bilangan bulat?</label>
+          <textarea id="refPaham" rows="3" placeholder="Tuliskan konsep atau cara menghitung yang sudah kamu kuasai..."></textarea>
+        </div>
+
+        <div class="input-group">
+          <label for="refSulit">2. Bagian mana yang masih terasa sulit atau membingungkan?</label>
+          <textarea id="refSulit" rows="3" placeholder="Misalnya: menjumlahkan bilangan negatif dengan positif, atau soal cerita suhu..."></textarea>
+        </div>
+
+        <div class="input-group">
+          <label>3. Bagaimana perasaan saya setelah belajar menggunakan media interaktif ini?</label>
+          <div class="mood-selector" id="moodSelector">
+            <button type="button" class="mood-btn" data-mood="Sangat Senang & Paham 😄" onclick="pilihMood(this)">😄 Sangat Senang</button>
+            <button type="button" class="mood-btn" data-mood="Tertarik & Semangat 🙂" onclick="pilihMood(this)">🙂 Semangat</button>
+            <button type="button" class="mood-btn" data-mood="Masih Perlu Latihan 😐" onclick="pilihMood(this)">😐 Perlu Latihan</button>
+            <button type="button" class="mood-btn" data-mood="Cukup Kesulitan 😓" onclick="pilihMood(this)">😓 Kesulitan</button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="simpanRefleksi()">💾 Simpan Catatan Refleksi</button>
+        <div id="refOutput" class="feedback-panel hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Media Pembelajaran Interaktif Matematika Kelas 7 SMP • Materi Penjumlahan Bilangan Bulat</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
